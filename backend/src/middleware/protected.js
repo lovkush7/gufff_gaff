@@ -3,6 +3,7 @@ import "dotenv/config"
 import usermodel from "../models/User.models.js";
 const Protectedroute = async(req,res,next)=>{
     try{
+            console.log("Cookies received:", req.cookies);
         const token = req.cookies.jwt;
         if(!token){
             return res.status(400).json({success:false , message:"Unauthorized token"})

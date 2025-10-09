@@ -24,6 +24,6 @@ app.listen(8000,async()=>{
     await mongoose.connect(process.env.MONGO_CONN);
     console.log("connected to db")
     }catch(err){
-        console.error("the error is "+err)
+        console.error("the error is "+err);
     }
 })

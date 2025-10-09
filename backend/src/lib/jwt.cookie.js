@@ -10,8 +10,8 @@ const Token = jwt.sign(
 res.cookie("jwt",Token,{
     maxAge:7 * 24 * 60 * 60 * 1000,
      httpOnly: true,   // prevents JS access (XSS protection)
-    secure: true,     // cookie only sent on HTTPS
-    sameSite: "strict", // CSRF protection
+    secure: false,     // cookie only sent on HTTPS
+    sameSite: "lax",// CSRF protection
 })
 }
 export default generatetoken;
