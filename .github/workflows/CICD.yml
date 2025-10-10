@@ -90,7 +90,7 @@ jobs:
         with:
           projectBaseDir: backend
           args: >
-            -Dsonar.projectkey=lovkush7_gufff_gaff_backend
+            -Dsonar.projectkey=lovkush7_gufff_gaff
             -Dsonar.organization=lovkush7
 
       
