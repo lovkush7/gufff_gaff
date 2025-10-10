@@ -1,7 +1,7 @@
 import {create} from "zustand"
 import api from "../api/axios";
 
-const Useauthstore = create((get,set)=>({
+const Useauthstore = create((set)=>({
     authUser:null,
     isloggingup:false,
     isSigningup:false,
@@ -22,6 +22,17 @@ const Useauthstore = create((get,set)=>({
             console.error("Auth check failed:", err.response?.data || err.message);
             set({authUser:null})
         }
-    }
+    },
+    login: async(data)=>{
+        // set({isloggingup:true});
+        try{
+            const res = await api.post("/auth/login",data);
+            set({authUser:res.data})
+
+        }catch(err){
+            console.error("the error is"+err)
+        }
+
+    },
 }));
 export default Useauthstore;

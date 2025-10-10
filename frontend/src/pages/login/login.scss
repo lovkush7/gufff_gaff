@@ -1,0 +1,56 @@
+.container{
+    min-height: 100vh;
+}
+.full-display{
+   display: flex;
+   flex-direction: row;
+   min-height: 100vh;
+
+}
+.left-display{
+ min-height: 100vh;
+ width: 50%;
+ max-width: 500px;
+}
+.right-display{
+    display: flex;
+
+   
+}
+form{
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border: 1px solid rgb(67, 64, 64) ;
+    padding: 2rem;
+}
+.header{
+    margin: 3rem;
+}
+.input-container{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 5px;
+}
+input{
+    outline: none;
+    border: none;
+    border-bottom: 1px solid rgb(40, 36, 36);
+    
+}
+label{
+    margin-right: 6px;
+}
+.button{
+    display:  flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+    border:1px solid rgb(61, 57, 57)
+}
+.bottom{
+    margin-top: 2rem;
+}

@@ -1,31 +1,100 @@
-# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
+name: cicd guff-gaff
 
-name: Node.js CI
+on: 
+  push: 
+    branches: ["main"]
 
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
 jobs:
-  build:
-
+  compile_backend:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [18.x, 20.x, 22.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
-
     steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ matrix.node-version }}
-        cache: 'npm'
-    - run: npm ci
-    - run: npm run build --if-present
-    - run: npm test
+      - name: CHECKOUT CODE
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: SETUP NODE
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"  
+      
+      - name: CHECK JS SYNTAX
+        working-directory: ./backend
+        run: find backend -name "*.js" -exec node --check {} +
+
+  compile_frontend:
+    runs-on: ubuntu-latest
+    needs: compile_backend
+    
+    steps:
+      - name: CHECKOUT CODE
+        uses: actions/checkout@v4
+
+      - name: SETUP NODE
+        uses: actions/setup-node@v4
+        
+      - name: LINT Vite Frontend
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npx eslint src --ext .js,.jsx
+
+
+  gitleaks_scan:
+    runs-on: ubuntu-latest
+    needs: compile_frontend
+
+    steps: 
+      - name: CHECKOUT CODE 
+        uses: actions/checkout@v4
+
+      - name: GITLEAKS SETUP
+        uses: gitleaks/gitleaks-action@v2
+        
+      - name: gitleaks scan
+        run: gitleaks detect --source . --exit-code 1  
+
+
+  Sonar_frotend:
+    runs-on: ubuntu-latest
+    needs: gitleaks_scan
+    
+    steps:
+      - name: CHECKOUT CODE
+        uses: actions/checkout@v4
+
+      - name: sonarquebe setup
+        uses: SonarSource/Sonarcloud-github-action@v2
+        with:
+          projectBaseDir: frontend
+          args: >
+            -Dsonar.projectKey=lovkush7_gufff_gaff_frontend
+            -Dsonar.organization=lovkush7
+
+      
+        env:
+          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+
+  Sonar_backend:
+    runs-on: ubuntu-latest
+    needs: Sonar_frotend
+    
+    steps:
+      - name: CHECKOUT CODE
+        uses: actions/checkout@v4
+
+      - name: sonarquebe setup
+        uses: SonarSource/sonarcloud-github-action@v2
+        with:
+          projectBaseDir: backend
+          args: >
+            -Dsonar.projectkey=lovkush7_gufff_gaff_backend
+            -Dsonar.organization=lovkush7
+
+      
+        env:
+          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}        
+
+          
