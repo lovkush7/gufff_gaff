@@ -22,7 +22,7 @@ jobs:
       
       - name: CHECK JS SYNTAX
         working-directory: ./backend
-        run: find backend -name "*.js" -exec node --check {} +
+        run: find . -name "*.js" -exec node --check {} +
 
   compile_frontend:
     runs-on: ubuntu-latest
