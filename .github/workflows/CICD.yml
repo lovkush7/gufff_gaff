@@ -70,7 +70,7 @@ jobs:
         with:
           projectBaseDir: frontend
           args: >
-            -Dsonar.projectKey=lovkush7_gufff_gaff_frontend
+            -Dsonar.projectKey=lovkush7_gufff_gaff
             -Dsonar.organization=lovkush7
 
       
