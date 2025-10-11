@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom';
 import "./login.scss"
 import Useauthstore from '../../Authstore/useAuthStore';
+import { GiUnfriendlyFire } from "react-icons/gi";
 
 const Login = () => {
   const [Form, SetForm] = useState({
@@ -24,8 +25,10 @@ const Login = () => {
   return (
     <div className='container'>
       <div style={{ display: 'flex', flexDirection: 'row' }} className="full-display">
-        <div className="left-display">
-          <p></p>
+        <div className="left-display" style={{display:'flex', flexDirection:"column", justifyContent:'center',alignItems:"center"}}
+         >
+          <GiUnfriendlyFire style={{color:'white',fontSize:"6rem"}} />
+         <h1 style={{color:"white", fontSize:"5rem",fontWeight:'300'}}>GUFF_GAFF</h1>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }} className="right-display">
           <form >
@@ -33,8 +36,8 @@ const Login = () => {
 
             <div className="input-container">
               <div className="input">
-                <label htmlFor="">Name</label>
-                <input type="text" name='name' placeholder='Enter your name' onChange={handlesubmit} />
+                <label htmlFor="">Email</label>
+                <input type="email" name='email' placeholder='Enter your email' onChange={handlesubmit} />
               </div>
 
               <div className="input">
@@ -45,7 +48,7 @@ const Login = () => {
                 <button type='submit'>login</button>
               </div>
             </div>
-            <div className="bottom"> <p>Don't have account? <Link to="/signup" style={{ color: "blue" }}>signup</Link> </p></div>
+            <div className="bottom"> <p style={{color:"white"}}>Don't have account? <Link to="/signup" style={{ color: "blue" }}>signup</Link> </p></div>
 
           </form>
         </div>

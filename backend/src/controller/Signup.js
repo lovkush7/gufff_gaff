@@ -19,16 +19,19 @@ const Signup = async(req,res)=>{
     });
      await  User.save();
 
-     if(User){
+     
         generatetoken(res,User._id);
+        
       
-     }
+     
      res.status(200).json({
         success:true,
+        message: "signup successfully",
         firstName:User.firstName,
         email:User.email,
-        
+     
      })
+    
 
 
     }catch(err){

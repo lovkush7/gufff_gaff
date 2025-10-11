@@ -14,13 +14,15 @@ const Useauthstore = create((set)=>({
         try{
 
             const res = await api.get("/auth/check");
-            set({authUser:res.data});
-            // console.log(res.data);
+            set({authUser:res.data.user});
+            console.log("the auth user is "+res.data.user);
 
         }catch(err){
             console.error("the error is "+err);
             console.error("Auth check failed:", err.response?.data || err.message);
             set({authUser:null})
+        }finally{
+            set({isCheckingAuth:false})
         }
     },
     login: async(data)=>{
@@ -34,5 +36,14 @@ const Useauthstore = create((set)=>({
         }
 
     },
+    sign: async(data)=>{
+        try{
+            const res = await api.post("/auth/signup",data);
+            set({authUser:res.data})
+
+        }catch(err){
+            console.log("the error is "+err)
+        }
+    }
 }));
 export default Useauthstore;

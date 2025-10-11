@@ -18,7 +18,7 @@ const App = () => {
 
    console.log('the auth user is'+authUser)
   if(isCheckingAuth && !authUser){
-    <div>Loading...</div>
+   return <div>Loading...</div>
   }
 
   return (
