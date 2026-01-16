@@ -6,6 +6,7 @@ const Signup = async(req,res)=>{
     try{
      const {firstName,email,password} = req.body;
      const user=await usermodel.findOne({email});
+        API= @$426$@7fvnhss257*?afyrx
 
      if(user){
        return res.status(400).json({success:false,message:"user already exist"});
